@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Habitpot: bet on yourself #HoldTheStreak</title>
-<meta name="description" content="Your phone is built to keep you scrolling. Put a little money on doing better and win back your time, your steps and your mornings. #HoldTheStreak">
+<meta name="description" content="Scroll less. Walk more. Wake up earlier. Put money on your habits, keep the streak and win the pot. #HoldTheStreak">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://trueaibuddy.com/">
 <meta property="og:title" content="Bet on yourself. #HoldTheStreak">
@@ -104,99 +104,123 @@ nav.top{display:flex;align-items:center;justify-content:space-between;gap:12px;p
 .room .cloud{animation:cloud 10s ease-in-out infinite alternate}
 @keyframes cloud{to{transform:translateX(-6px)}}
 /* ---------- page ---------- */
+:root{--scr:#5E93E6;--stp:#4F8F61;--wak:#D98E1F}
+@media (prefers-color-scheme: dark){:root{--scr:#8DB4F2;--stp:#86C394;--wak:#F2B957}}
+button{font:inherit;color:inherit}
+button.pill{border:0;font-weight:600;cursor:pointer}
+
 .hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--sky-1),var(--sky-2) 60%,var(--sky-3))}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:70px;background:linear-gradient(180deg,transparent,var(--bg))}
-.hero .herogrid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:24px;padding-top:28px;padding-bottom:56px}
-.tag{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;letter-spacing:.01em;color:var(--hero-ink);background:color-mix(in srgb,var(--bg) 55%,transparent);border-radius:999px;padding:7px 14px;margin-bottom:18px}
-.tag i{width:8px;height:8px;border-radius:50%;background:#5BAE6B;box-shadow:0 0 0 4px rgba(91,174,107,.25)}
-.hero h1{font-size:clamp(44px,7vw,78px);line-height:.98;letter-spacing:-.03em;margin:0 0 18px;color:var(--hero-ink)}
-.hero p.lead{font-size:clamp(18px,2.2vw,21px);color:var(--hero-sub);margin:0 0 28px;max-width:34ch}
+.hero .herogrid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:24px;padding-top:24px;padding-bottom:60px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:var(--hero-ink);background:color-mix(in srgb,var(--bg) 55%,transparent);border-radius:999px;padding:7px 14px;margin-bottom:18px}
+.tag i{width:8px;height:8px;border-radius:50%;background:#5BAE6B;box-shadow:0 0 0 4px rgba(91,174,107,.25);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(91,174,107,.08)}}
+.hero h1{font-size:clamp(46px,7.4vw,84px);line-height:.95;letter-spacing:-.035em;margin:0 0 14px;color:var(--hero-ink)}
+.rot{display:block;height:1.15em;overflow:hidden;font-size:clamp(26px,3.6vw,40px);font-weight:800;letter-spacing:-.02em;margin:0 0 22px}
+.rot span{display:block;line-height:1.15em;animation:rotin .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes rotin{from{transform:translateY(100%);opacity:0}to{transform:none;opacity:1}}
+.hero p.lead{font-size:clamp(17px,2vw,20px);color:var(--hero-sub);margin:0 0 26px;max-width:30ch}
 .hero .room{width:100%;max-width:520px;height:auto;justify-self:center;animation:bob 7s ease-in-out infinite;filter:drop-shadow(0 30px 40px rgba(20,10,40,.18))}
 .ctas{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .dlmeta{display:block;font-size:14px;color:var(--hero-sub);margin-top:12px}
-.testnote{display:inline-flex;gap:8px;align-items:center;margin-top:22px;font-size:14px;color:var(--hero-ink);background:color-mix(in srgb,var(--bg) 55%,transparent);border-radius:999px;padding:7px 14px 7px 10px}
-.testnote .li{width:18px;height:18px}
 
-section.block{padding:64px 0}
-.kicker{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--good);margin:0 0 10px}
-h2.big{font-size:clamp(30px,4.2vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px}
-p.intro{font-size:18px;color:var(--muted);margin:0 0 36px;max-width:58ch}
-.src{font-size:13px;color:var(--faint)}
+section.block{padding:72px 0}
+.kicker{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--good);margin:0 0 10px}
+h2.big{font-size:clamp(34px,5vw,56px);line-height:1;letter-spacing:-.03em;margin:0 0 12px}
+p.intro{font-size:18px;color:var(--muted);margin:0 0 32px;max-width:46ch}
+.src{font-size:12px;color:var(--faint)}
 .src a{color:inherit}
+.center{text-align:center}
 
-/* the problem, in numbers */
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}
+
+/* facts */
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.fact{background:var(--card);border-radius:28px;padding:26px 24px}
-.fact b{display:block;font-size:clamp(40px,5vw,56px);line-height:1;letter-spacing:-.03em;font-weight:800;margin-bottom:10px}
-.fact p{margin:0 0 12px;font-size:17px}
-.fact.warn b{color:var(--bad)}
+.fact{background:var(--card);border-radius:30px;padding:28px 24px;position:relative;overflow:hidden}
+.fact .circ{width:48px;height:48px;margin-bottom:18px}
+.fact b{display:block;font-size:clamp(48px,6vw,68px);line-height:.95;letter-spacing:-.04em;font-weight:800;margin-bottom:8px}
+.fact p{margin:0 0 14px;font-size:18px;font-weight:500}
+.fact.scr b{color:var(--scr)}.fact.stp b{color:var(--stp)}.fact.wak b{color:var(--wak)}
 
-/* life calculator */
-.calc{background:var(--card);border-radius:32px;padding:32px;display:grid;grid-template-columns:1fr 1.3fr;gap:32px;align-items:center}
-.calc label{display:block;font-weight:600;margin-bottom:6px}
-.hours{font-size:clamp(46px,6vw,64px);font-weight:800;letter-spacing:-.03em;line-height:1}
-.hours small{font-size:20px;font-weight:600;color:var(--muted);letter-spacing:0;margin-left:6px}
-input[type=range]{width:100%;margin:20px 0 6px;accent-color:#5BAE6B;height:28px}
-.rangeends{display:flex;justify-content:space-between;font-size:13px;color:var(--faint)}
-.out{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.out div{background:var(--card2);border-radius:22px;padding:18px 16px}
-.out b{display:block;font-size:clamp(28px,3.4vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.05}
-.out span{display:block;font-size:15px;color:var(--muted);margin-top:6px}
-.out .good b{color:var(--good)}
-.calc .ctas{margin-top:18px}
-.calc .pill.soft,.install .pill.soft{background:var(--card2)}
-button.pill{border:0;font:inherit;font-weight:600;cursor:pointer}
+/* habit picker */
+.tabs{display:inline-flex;background:var(--card);border-radius:999px;padding:6px;gap:4px;margin-bottom:22px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.tabs button{border:0;background:none;border-radius:999px;padding:12px 20px;font-weight:700;font-size:16px;cursor:pointer;white-space:nowrap;color:var(--muted);transition:background .2s,color .2s}
+.tabs button[aria-selected="true"]{background:var(--btn);color:var(--on-btn)}
+.habit{background:var(--card);border-radius:34px;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;--hc:var(--scr)}
+.habit[data-h="stp"]{--hc:var(--stp)}.habit[data-h="wak"]{--hc:var(--wak)}
+.habit label{display:block;font-weight:600;font-size:18px;margin-bottom:4px}
+.habit .val{font-size:clamp(30px,4vw,40px);font-weight:800;letter-spacing:-.02em;color:var(--hc)}
+input[type=range]{width:100%;margin:18px 0 4px;accent-color:var(--hc);height:30px;cursor:pointer}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--faint)}
+.result{background:color-mix(in srgb,var(--hc) 14%,var(--card));border-radius:28px;padding:30px 26px;text-align:center}
+.result .num{display:block;font-size:clamp(64px,9vw,104px);font-weight:800;line-height:.9;letter-spacing:-.05em;color:var(--hc)}
+.result .unit{display:block;font-size:22px;font-weight:700;margin-top:6px}
+.result .sub{display:block;color:var(--muted);margin-top:4px}
+.result .ch{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:15px;font-weight:600;background:var(--card);border-radius:999px;padding:9px 16px}
+.result .ch .li{width:18px;height:18px;color:var(--hc)}
+.bump{animation:bump .35s ease}
+@keyframes bump{40%{transform:scale(1.06)}}
 
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.step{background:var(--card);border-radius:28px;padding:26px 24px 28px}
-.step .num{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--btn);color:var(--on-btn);margin-bottom:18px}
-.step h3{font-size:21px;margin:0 0 6px}
-.step p{margin:0;color:var(--muted)}
-
-.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.feat{background:var(--card);border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:12px}
-.feat .circ{width:56px;height:56px}
-.feat .circ .li{width:28px;height:28px}
-.feat small{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.feat h3{font-size:21px;margin:0;line-height:1.15}
-.feat p{margin:0;color:var(--muted);font-size:16px}
+/* the pot */
+.potgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:center}
+.ring{position:relative;width:min(420px,100%);aspect-ratio:1;margin:0 auto}
+.pot{position:absolute;inset:27%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F7D774,#E3A92A 70%);box-shadow:inset 0 -10px 24px rgba(120,70,0,.3),0 20px 40px rgba(180,120,20,.25);display:grid;place-items:center;text-align:center;color:#4A2E00}
+.pot b{display:block;font-size:clamp(30px,5vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.pot span{font-size:14px;font-weight:600}
+.who{position:absolute;width:21%;aspect-ratio:1;border-radius:50%;border:0;display:grid;place-items:center;font-weight:800;font-size:clamp(15px,2vw,19px);cursor:pointer;transform:translate(-50%,-50%);transition:filter .25s,opacity .25s,transform .25s;box-shadow:0 8px 20px var(--shadow)}
+.who small{position:absolute;bottom:-26px;left:50%;transform:translateX(-50%);font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+.who.out{filter:grayscale(1);opacity:.45}
+.who.out::after{content:"Out";position:absolute;top:-10px;right:-6px;background:var(--bad);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:3px 7px}
+.who.me{cursor:default;outline:3px solid var(--good);outline-offset:3px}
+.who:not(.me):active{transform:translate(-50%,-50%) scale(.94)}
+.stakes{display:flex;gap:8px;margin:0 0 22px;flex-wrap:wrap}
+.stakes button{border:0;border-radius:999px;padding:11px 18px;background:var(--card);font-weight:700;cursor:pointer}
+.stakes button[aria-pressed="true"]{background:var(--btn);color:var(--on-btn)}
+.payout{background:var(--card);border-radius:28px;padding:24px}
+.payout .row{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;font-size:17px}
+.payout .row b{font-size:22px}
+.payout .win b{font-size:clamp(32px,4vw,40px);color:var(--good);letter-spacing:-.02em}
+.payout .hint{font-size:14px;color:var(--muted);margin:10px 0 0}
 
 /* pledge */
-.pledge{position:relative;overflow:hidden;border-radius:36px;padding:40px;background:linear-gradient(135deg,#2F6B45,#4F8F61 55%,#7DB36A);color:#FFFFFF}
+.pledge{position:relative;overflow:hidden;border-radius:38px;padding:40px;background:linear-gradient(135deg,#2F6B45,#4F8F61 55%,#7DB36A);color:#FFFFFF}
 .pledge h2{color:#FFFFFF}
-.pledge p.intro{color:rgba(255,255,255,.85)}
 .pledge .kicker{color:#D9F2C4}
-.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
-.plabel{font-weight:600;margin:0 0 10px;font-size:16px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-.chip{border:0;font:inherit;font-size:15px;font-weight:500;border-radius:999px;padding:10px 16px;background:rgba(255,255,255,.16);color:#FFFFFF;cursor:pointer;transition:background .15s,transform .15s}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.plabel{font-weight:600;margin:0 0 10px;font-size:16px;color:rgba(255,255,255,.9)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{border:0;font-size:15px;font-weight:600;border-radius:999px;padding:10px 16px;background:rgba(255,255,255,.16);color:#FFFFFF;cursor:pointer;transition:background .15s,transform .15s}
 .chip:active{transform:scale(.97)}
 .chip[aria-pressed="true"]{background:#FFFFFF;color:#2F6B45}
-.card-pledge{background:#FFFFFF;color:#1F1D1B;border-radius:28px;padding:26px;box-shadow:0 24px 50px rgba(0,0,0,.18)}
+.card-pledge{background:#FFFFFF;color:#1F1D1B;border-radius:28px;padding:26px;box-shadow:0 24px 50px rgba(0,0,0,.18);transform:rotate(-1.5deg)}
 .card-pledge .ph{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:14px}
 .card-pledge .ph .logo{width:34px;height:34px;border-radius:50%;background:#5BAE6B;display:grid;place-items:center}
 .card-pledge .ph .logo svg{width:22px;height:22px}
-.card-pledge .pt{font-size:24px;font-weight:700;line-height:1.2;letter-spacing:-.01em;margin:0 0 6px}
-.card-pledge .pd{color:#7A756E;margin:0 0 18px}
+.card-pledge .pt{font-size:25px;font-weight:800;line-height:1.15;letter-spacing:-.01em;margin:0 0 8px}
 .card-pledge .hash{font-weight:800;color:#4F8F61}
 .sharerow{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .sharerow .pill{background:#1F1D1B;color:#FFFFFF}
 .sharerow .pill.soft{background:#EFEBE4;color:#1F1D1B}
-.pnote{font-size:14px;color:rgba(255,255,255,.75);margin-top:14px}
 
-.install{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:start}
-.card{background:var(--card);border-radius:28px;padding:28px}
-.card h3{margin:0 0 14px;font-size:21px}
-ol.how{margin:0;padding:0;list-style:none;counter-reset:h;display:flex;flex-direction:column;gap:14px}
-ol.how li{counter-increment:h;display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start}
-ol.how li::before{content:counter(h);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--card2);font-weight:600;font-size:15px}
-ol.how b{display:block}
-ol.how span{color:var(--muted);font-size:15px}
-.side{display:flex;flex-direction:column;gap:16px}
-.side .card p{margin:0;color:var(--muted)}
+/* plus */
+.plus{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.plus div{background:var(--card);border-radius:26px;padding:22px 20px;display:flex;flex-direction:column;gap:14px;font-weight:700;font-size:17px;line-height:1.2}
+.plus .circ{width:50px;height:50px}
+.plus .circ .li{width:26px;height:26px}
+
+/* get the app */
+.get{background:var(--card);border-radius:34px;padding:34px;display:grid;grid-template-columns:1fr 1.2fr;gap:30px;align-items:center}
+.get h2{margin-bottom:8px}
+.get p{margin:0;color:var(--muted)}
+.ministeps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0;padding:0;list-style:none;counter-reset:m}
+.ministeps li{counter-increment:m;background:var(--card2);border-radius:20px;padding:16px;font-weight:600;font-size:15px;line-height:1.3}
+.ministeps li::before{content:counter(m);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--btn);color:var(--on-btn);font-size:14px;margin-bottom:10px}
 
 /* FAQ */
-.faq{display:flex;flex-direction:column;gap:10px;max-width:820px}
+.faq{display:flex;flex-direction:column;gap:10px;max-width:820px;margin:0 auto}
 .faq details{background:var(--card);border-radius:22px;padding:0 22px}
 .faq summary{list-style:none;cursor:pointer;padding:18px 0;font-weight:600;font-size:18px;display:flex;justify-content:space-between;gap:16px;align-items:center}
 .faq summary::-webkit-details-marker{display:none}
@@ -215,41 +239,46 @@ footer b{color:var(--good)}
 @keyframes bob{50%{transform:translateY(-8px)}}
 #birdfx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50;opacity:0;transition:opacity .25s}
 #birdfx.on{opacity:1}
-@media (prefers-reduced-motion: reduce){ .hero .room,.room *{animation:none !important} }
+@media (prefers-reduced-motion: reduce){ .hero .room,.room *,.tag i,.rot span{animation:none !important} .rv{opacity:1;transform:none;transition:none} }
 @media (max-width: 860px){
-  .hero .herogrid{grid-template-columns:1fr;text-align:left;padding-top:8px;padding-bottom:40px}
-  .hero .room{max-width:420px;order:-1;margin:-6px auto -10px}
-  .facts,.steps{grid-template-columns:1fr}
-  .feats{grid-template-columns:1fr 1fr}
-  .calc,.pgrid,.install{grid-template-columns:1fr}
-  .calc{gap:22px}
+  .hero .herogrid{grid-template-columns:1fr;padding-top:6px;padding-bottom:44px}
+  .hero .room{max-width:400px;order:-1;margin:-6px auto -14px}
+  .facts{grid-template-columns:1fr}
+  .habit,.potgrid,.pgrid,.get{grid-template-columns:1fr}
+  /* the pot on phones: heading, then the friends to tap, then stake and payout */
+  .potgrid{gap:18px}
+  .potgrid > div:first-child{display:contents}
+  .potgrid h2{order:1}.potgrid .intro{order:2;margin-bottom:6px}.potgrid .ring{order:3;width:min(340px,92%);margin-bottom:24px}.potgrid .stakes{order:4;margin:0}.potgrid .payout{order:5}
+  .plus{grid-template-columns:1fr 1fr}
 }
 @media (max-width: 560px){
-  .feats{grid-template-columns:1fr}
-  section.block{padding:44px 0}
-  .ctas .pill{flex:1 1 100%;justify-content:center}
-  .calc,.pledge{padding:24px 20px;border-radius:28px}
-  .out{grid-template-columns:1fr}
-  .out div{display:flex;align-items:baseline;gap:12px}
-  .out span{margin-top:0}
-  .sharerow .pill{flex:1 1 100%;justify-content:center}
+  section.block{padding:52px 0}
+  .ctas .pill,.sharerow .pill{flex:1 1 100%;justify-content:center}
+  .habit,.pledge,.get{padding:24px 20px;border-radius:28px}
+  .fact{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center;padding:22px 20px}
+  .fact .circ{margin:0;grid-row:span 2}
+  .fact b{font-size:44px;margin:0}
+  .fact p{grid-column:2;margin:0 0 6px;font-size:16px}
+  .fact .src{grid-column:2}
+  .ministeps{grid-template-columns:1fr}
+  .tabs button{padding:11px 14px;font-size:15px}
 }
 </style>
 </head>
 <body>
 <header class="hero">
-  <nav class="wrap top"><a class="brand" href="/"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.5 5.5-14 15-14.5-.3 9.5-6 14.5-15 14.5z" fill="#E8F6E9"/><path d="M5 19l8-8" stroke="#5BAE6B" stroke-width="2" stroke-linecap="round"/></svg></span>Habitpot</a><a class="pill soft sm" href="#install">Get the app</a></nav>
+  <nav class="wrap top"><a class="brand" href="/"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.5 5.5-14 15-14.5-.3 9.5-6 14.5-15 14.5z" fill="#E8F6E9"/><path d="M5 19l8-8" stroke="#5BAE6B" stroke-width="2" stroke-linecap="round"/></svg></span>Habitpot</a><a class="pill soft sm" href="#get">Get the app</a></nav>
   <div class="wrap herogrid">
     <div>
       <span class="tag"><i></i>#HoldTheStreak</span>
       <h1>Bet on yourself.</h1>
-      <p class="lead">Your phone is built to keep you scrolling. Put a little money on doing better, and win back your time, your steps and your mornings.</p>
+      <span class="rot" aria-live="off"><span id="rot" style="color:var(--hero-ink)">Scroll less.</span></span>
+      <p class="lead">Put money on your habits. Keep the streak, win the pot.</p>
       <div class="ctas">
-        <a class="pill big dl" href="https://dcemwoqcvvjgrcxlkfgh.supabase.co/storage/v1/object/public/app/apk/habitpot-10.apk" download><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5"/><path d="M5 19.5h14"/></svg>Download for Android</a>
-        <a class="pill soft big" href="#pledge">Take the pledge</a>
+        <a class="pill big dl" href="https://dcemwoqcvvjgrcxlkfgh.supabase.co/storage/v1/object/public/app/apk/habitpot-11.apk" download><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5"/><path d="M5 19.5h14"/></svg>Download for Android</a>
+        <a class="pill soft big" href="#pot">See how you win</a>
       </div>
-      <span class="dlmeta" id="dlmeta">Android 8 or newer · free</span>
-      <span class="testnote"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17v.5"/></svg>Test version: no real money yet.</span>
+      <span class="dlmeta" id="dlmeta">Free · Android 8 or newer · test money for now</span>
     </div>
     <svg xmlns="http://www.w3.org/2000/svg" class="room" viewBox="0 0 400 450" role="img" aria-label="A Habitpot room">
   <defs>
@@ -269,68 +298,60 @@ footer b{color:var(--good)}
 <main>
 <section class="block" id="why">
   <div class="wrap">
-    <p class="kicker">Why this matters</p>
-    <h2 class="big">The scroll is winning.</h2>
-    <p class="intro">Phones are designed to be hard to put down, and more adults aren't moving enough than in 2010. Willpower alone isn't working, so it's time to put something on the line.</p>
+    <h2 class="big rv">Scrolling. Sitting.<br>Not sleeping.</h2>
+    <p class="intro rv d1">Sound familiar? You're not alone.</p>
     <div class="facts">
-      <div class="fact warn"><b>1.1 trillion</b><p>hours spent on smartphones in India in 2024.</p><span class="src">EY, via <a href="https://www.bloomberg.com/news/articles/2025-03-27/indians-spent-1-1-trillion-hours-on-smartphones-in-2024-ey-says" target="_blank" rel="noopener">Bloomberg</a></span></div>
-      <div class="fact warn"><b>~5 hours</b><p>a day on the phone, for the average person in India.</p><span class="src">EY, via <a href="https://www.bloomberg.com/news/articles/2025-03-27/indians-spent-1-1-trillion-hours-on-smartphones-in-2024-ey-says" target="_blank" rel="noopener">Bloomberg</a></span></div>
-      <div class="fact warn"><b>1 in 3</b><p>adults worldwide don't move enough to stay healthy.</p><span class="src"><a href="https://www.who.int/news/item/26-06-2024-nearly-1.8-billion-adults-at-risk-of-disease-from-not-doing-enough-physical-activity" target="_blank" rel="noopener">World Health Organization</a>, 2024</span></div>
+      <div class="fact scr rv"><span class="circ" style="--c:var(--p-sky)"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><rect class="fl" x="6.5" y="2.5" width="11" height="19" rx="2.8"/><rect x="6.5" y="2.5" width="11" height="19" rx="2.8"/><path d="M10.6 5.2h2.8M11 18.8h2"/><path d="M10 9h4l-1.6 2.3L14 13.6h-4l1.6-2.3z"/></svg></span><b><span class="count" data-to="3.6" data-dec="1">0</span>h</b><p>a day in apps, for the average phone user</p><span class="src"><a href="https://sensortower.com/blog/state-of-mobile-2026" target="_blank" rel="noopener">Sensor Tower</a>, 2025</span></div>
+      <div class="fact stp rv d1"><span class="circ" style="--c:var(--p-sage)"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path class="fl" d="M2.8 14.6c0-1.3 1-2.4 2.3-2.6l2.6-.4 2.5-4.3c.6-1 2-1.1 2.7-.2l.9 1.1c1.6 2 3.9 3.2 6.5 3.4 1 .1 1.8.9 1.8 1.9V16H2.8z"/><path d="M2.8 14.6c0-1.3 1-2.4 2.3-2.6l2.6-.4 2.5-4.3c.6-1 2-1.1 2.7-.2l.9 1.1c1.6 2 3.9 3.2 6.5 3.4 1 .1 1.8.9 1.8 1.9V16H2.8z"/><path d="M2.8 16v1.3a1.2 1.2 0 0 0 1.2 1.2h16a1.2 1.2 0 0 0 1.2-1.2V16"/><path d="M10.3 10.4l1.6.9M11.6 8.8l1.6.9"/></svg></span><b><span class="count" data-to="1">0</span> in 3</b><p>adults don't move enough to stay healthy</p><span class="src"><a href="https://www.who.int/news/item/26-06-2024-nearly-1.8-billion-adults-at-risk-of-disease-from-not-doing-enough-physical-activity" target="_blank" rel="noopener">WHO</a>, 2024</span></div>
+      <div class="fact wak rv d2"><span class="circ" style="--c:var(--p-sand)"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><circle class="fl" cx="12" cy="13" r="7"/><circle cx="12" cy="13" r="7"/><path d="M12 9.5V13l2.4 1.5"/><path d="M3.6 7.6a3.2 3.2 0 0 1 3.7-4.1M20.4 7.6a3.2 3.2 0 0 0-3.7-4.1"/><path d="M7.4 19.4 6 21M16.6 19.4 18 21"/></svg></span><b><span class="count" data-to="1">0</span> in 2</b><p>people don't get consistent, good sleep</p><span class="src"><a href="https://sleepsurvey.resmed.com/" target="_blank" rel="noopener">ResMed survey</a>, 13 countries</span></div>
     </div>
   </div>
 </section>
 
-<section class="block" id="life" style="padding-top:0">
+<section class="block" id="streak" style="padding-top:0">
   <div class="wrap">
-    <p class="kicker">Do the maths</p>
-    <h2 class="big">How much of your life does your phone get?</h2>
-    <p class="intro">Check your phone's screen time for a typical day, then move the slider.</p>
-    <div class="calc">
+    <h2 class="big rv">Pick your streak.</h2>
+    <p class="intro rv d1">Small daily changes add up fast. Try it.</p>
+    <div class="tabs rv" role="tablist" aria-label="Habits">
+      <button type="button" role="tab" aria-selected="true" data-h="scr">📵 Scroll less</button>
+      <button type="button" role="tab" aria-selected="false" data-h="stp">👟 Walk more</button>
+      <button type="button" role="tab" aria-selected="false" data-h="wak">⏰ Wake earlier</button>
+    </div>
+    <div class="habit rv" id="habit" data-h="scr" role="tabpanel">
       <div>
-        <label for="hrs">My phone time each day</label>
-        <div class="hours"><span id="hrsOut">5</span><small id="hrsUnit">hours</small></div>
-        <input type="range" id="hrs" min="1" max="12" step="0.5" value="5" aria-describedby="calcNote">
-        <div class="rangeends"><span>1 hour</span><span>12 hours</span></div>
+        <label for="hs" id="hsLabel">Cut my phone time by</label>
+        <div class="val" id="hsVal">1 hour a day</div>
+        <input type="range" id="hs" min="0.5" max="4" step="0.5" value="1">
+        <div class="ends"><span id="hsMin">30 min</span><span id="hsMax">4 hours</span></div>
       </div>
-      <div>
-        <div class="out" aria-live="polite">
-          <div><b id="pctOut">31%</b><span>of your waking day</span></div>
-          <div><b id="yrsOut">10 years</b><span>of the next 50, awake and on your phone</span></div>
-          <div class="good"><b id="backOut">15 days</b><span>back every year if you cut just 1 hour a day</span></div>
-        </div>
-        <div class="ctas"><button type="button" class="pill" id="shareCalc">Share my number</button><a class="pill soft" href="#pledge">Take the pledge</a></div>
-        <p class="src" id="calcNote" style="margin:14px 0 0">Based on 16 waking hours a day.</p>
+      <div class="result">
+        <span class="num" id="rNum">15</span>
+        <span class="unit" id="rUnit">days back</span>
+        <span class="sub" id="rSub">every single year</span>
+        <span class="ch"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg><span id="rCh">Challenge: under 1 hour of social media a day</span></span>
       </div>
     </div>
   </div>
 </section>
 
-<section class="block" id="how" style="padding-top:0">
-  <div class="wrap">
-    <p class="kicker">How it works</p>
-    <h2 class="big">Money on the line makes habits stick.</h2>
-    <p class="intro">Pick a challenge, put a stake in the pot and let your phone keep score. Everyone who makes it splits the pot.</p>
-    <div class="steps">
-      <div class="step"><span class="num">1</span><h3>Pick a challenge</h3><p>Under an hour of Instagram a day, 8,000 steps, up by 7 AM. Join a public one or start a pot with friends.</p></div>
-      <div class="step"><span class="num">2</span><h3>Put in your stake</h3><p>Everyone puts the same amount in the pot. Drop out and your stake stays there for the people who finish.</p></div>
-      <div class="step"><span class="num">3</span><h3>Your phone keeps score</h3><p>Habitpot reads screen time and steps straight from your phone. No typing things in, no honour system.</p></div>
+<section class="block" id="pot" style="padding-top:0">
+  <div class="wrap potgrid">
+    <div>
+      <h2 class="big rv">Keep your streak.<br>Win the pot.</h2>
+      <p class="intro rv d1">Everyone puts in the same stake. Whoever gives up, their stake goes to the people who don't. <b style="color:var(--ink)">Tap a friend to make them quit.</b></p>
+      <div class="stakes rv" id="stakes" aria-label="Stake">
+        <button type="button" data-s="5" aria-pressed="false">$5</button>
+        <button type="button" data-s="10" aria-pressed="true">$10</button>
+        <button type="button" data-s="20" aria-pressed="false">$20</button>
+      </div>
+      <div class="payout rv" aria-live="polite">
+        <div class="row"><span>In the pot</span><b id="pTotal">$60</b></div>
+        <div class="row"><span>Still holding the streak</span><b id="pLeft">6 of 6</b></div>
+        <div class="row win"><span>You win</span><b id="pWin">$10</b></div>
+        <p class="hint" id="pHint">Everyone made it, so everyone gets their stake back. Tap someone to see what happens when they quit.</p>
+      </div>
     </div>
-  </div>
-</section>
-
-<section class="block" style="padding-top:0">
-  <div class="wrap">
-    <p class="kicker">Healthier, one streak at a time</p>
-    <h2 class="big">Healthier habits, real rewards.</h2>
-    <p class="intro">Every good day earns points for your room and pets, so there's always something to look forward to.</p>
-    <div class="feats">
-      <div class="feat"><span class="circ" style="--c:var(--p-sky)"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><rect class="fl" x="6.5" y="2.5" width="11" height="19" rx="2.8"/><rect x="6.5" y="2.5" width="11" height="19" rx="2.8"/><path d="M10.6 5.2h2.8M11 18.8h2"/><path d="M10 9h4l-1.6 2.3L14 13.6h-4l1.6-2.3z"/></svg></span><small>Screen time</small><h3>Less scrolling, more living</h3><p>Set a daily limit for one app, a group of apps or your whole phone. Add phone-free hours at night so your evenings are yours again.</p></div>
-      <div class="feat"><span class="circ" style="--c:var(--p-sage)"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path class="fl" d="M2.8 14.6c0-1.3 1-2.4 2.3-2.6l2.6-.4 2.5-4.3c.6-1 2-1.1 2.7-.2l.9 1.1c1.6 2 3.9 3.2 6.5 3.4 1 .1 1.8.9 1.8 1.9V16H2.8z"/><path d="M2.8 14.6c0-1.3 1-2.4 2.3-2.6l2.6-.4 2.5-4.3c.6-1 2-1.1 2.7-.2l.9 1.1c1.6 2 3.9 3.2 6.5 3.4 1 .1 1.8.9 1.8 1.9V16H2.8z"/><path d="M2.8 16v1.3a1.2 1.2 0 0 0 1.2 1.2h16a1.2 1.2 0 0 0 1.2-1.2V16"/><path d="M10.3 10.4l1.6.9M11.6 8.8l1.6.9"/></svg></span><small>Steps</small><h3>Move every day</h3><p>The WHO recommends at least 150 minutes of activity a week. Step goals turn that into a daily win, counted by your phone or your watch.</p></div>
-      <div class="feat"><span class="circ" style="--c:var(--p-sand)"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><circle class="fl" cx="12" cy="13" r="7"/><circle cx="12" cy="13" r="7"/><path d="M12 9.5V13l2.4 1.5"/><path d="M3.6 7.6a3.2 3.2 0 0 1 3.7-4.1M20.4 7.6a3.2 3.2 0 0 0-3.7-4.1"/><path d="M7.4 19.4 6 21M16.6 19.4 18 21"/></svg></span><small>Early mornings</small><h3>Own your mornings</h3><p>Pick a wake-up time and stick to it. Scan a code you keep away from your bed, so snoozing in bed doesn't count.</p></div>
-      <div class="feat"><span class="circ" style="--c:var(--p-peach)"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c1.8.8 3 2.6 3.5 5.2"/></svg></span><small>Friend pots</small><h3>Better together</h3><p>Start a pot with friends and see who's still in. Nobody wants to be the first one out.</p></div>
-      <div class="feat"><span class="circ" style="--c:var(--p-mauve)"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path class="fl" d="M6 10.5V8.3A2.3 2.3 0 0 1 8.3 6h7.4A2.3 2.3 0 0 1 18 8.3v2.2"/><path d="M6 10.5V8.3A2.3 2.3 0 0 1 8.3 6h7.4A2.3 2.3 0 0 1 18 8.3v2.2"/><path class="fl" d="M3.5 12.8a1.8 1.8 0 0 1 3.6 0v1.7h9.8v-1.7a1.8 1.8 0 0 1 3.6 0v4.2a1 1 0 0 1-1 1H4.5a1 1 0 0 1-1-1z"/><path d="M3.5 12.8a1.8 1.8 0 0 1 3.6 0v1.7h9.8v-1.7a1.8 1.8 0 0 1 3.6 0v4.2a1 1 0 0 1-1 1H4.5a1 1 0 0 1-1-1z"/><path d="M6 18v2M18 18v2"/></svg></span><small>Your room</small><h3>Rewards that grow</h3><p>Decorate a little room, look after your pets, shoot hoops and play lo-fi on the record player.</p></div>
-      <div class="feat"><span class="circ" style="--c:var(--p-cream)"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path class="fl" d="M6.5 17.5a5.5 5.5 0 0 1 11 0z"/><path d="M3.5 17.5h17M6.5 17.5a5.5 5.5 0 0 1 11 0"/><path d="M12 5.5v2.2M5.6 8.6l1.5 1.5M18.4 8.6l-1.5 1.5M3 13.5h1.8M19.2 13.5H21M8.5 20.5h7"/></svg></span><small>Weekly report</small><h3>See yourself improve</h3><p>Every Sunday: your screen time and steps compared with last week, your best streak and one tip.</p></div>
-    </div>
+    <div class="ring rv" id="ring"><div class="pot"><div><b id="potBig">$60</b><span>the pot</span></div></div></div>
   </div>
 </section>
 
@@ -341,13 +362,12 @@ footer b{color:var(--good)}
         <div>
           <p class="kicker">Join the movement</p>
           <h2 class="big">#HoldTheStreak</h2>
-          <p class="intro" style="margin-bottom:26px">Pick your pledge, share it, and get your friends to hold you to it. Then make it official with a pot on Habitpot.</p>
-          <p class="plabel">I pledge to</p>
+          <p class="plabel" style="margin-top:22px">I pledge to</p>
           <div class="chips" id="goals">
-            <button type="button" class="chip" data-g="keep social media under 1 hour a day" aria-pressed="true">Social media under 1 hour</button>
-            <button type="button" class="chip" data-g="walk 8,000 steps every day" aria-pressed="false">8,000 steps a day</button>
-            <button type="button" class="chip" data-g="be up by 7 AM" aria-pressed="false">Up by 7 AM</button>
-            <button type="button" class="chip" data-g="put my phone down by 11 PM" aria-pressed="false">Phone down by 11 PM</button>
+            <button type="button" class="chip" data-g="keep social media under 1 hour a day" aria-pressed="true">📵 Under 1h of social</button>
+            <button type="button" class="chip" data-g="walk 8,000 steps every day" aria-pressed="false">👟 8,000 steps</button>
+            <button type="button" class="chip" data-g="be up by 7 AM" aria-pressed="false">⏰ Up by 7</button>
+            <button type="button" class="chip" data-g="put my phone down by 11 PM" aria-pressed="false">🌙 Phone down by 11</button>
           </div>
           <p class="plabel">For</p>
           <div class="chips" id="days">
@@ -356,57 +376,59 @@ footer b{color:var(--good)}
             <button type="button" class="chip" data-d="30" aria-pressed="false">30 days</button>
           </div>
         </div>
-        <div>
-          <div class="card-pledge" id="pcard">
-            <div class="ph"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.5 5.5-14 15-14.5-.3 9.5-6 14.5-15 14.5z" fill="#E8F6E9"/><path d="M5 19l8-8" stroke="#5BAE6B" stroke-width="2" stroke-linecap="round"/></svg></span>My pledge</div>
-            <p class="pt" id="ptext">I'll keep social media under 1 hour a day for 21 days.</p>
-            <p class="pd">Holding the streak with Habitpot. <span class="hash">#HoldTheStreak</span></p>
-            <div class="sharerow">
-              <a class="pill" id="shareWa" href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
-              <a class="pill soft" id="shareX" href="#" target="_blank" rel="noopener">Post on X</a>
-              <button type="button" class="pill soft" id="shareMore">Copy or share</button>
-            </div>
+        <div class="card-pledge" id="pcard">
+          <div class="ph"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.5 5.5-14 15-14.5-.3 9.5-6 14.5-15 14.5z" fill="#E8F6E9"/><path d="M5 19l8-8" stroke="#5BAE6B" stroke-width="2" stroke-linecap="round"/></svg></span>My pledge</div>
+          <p class="pt" id="ptext">I'll keep social media under 1 hour a day for 21 days.</p>
+          <span class="hash">#HoldTheStreak</span>
+          <div class="sharerow">
+            <a class="pill" id="shareWa" href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
+            <a class="pill soft" id="shareX" href="#" target="_blank" rel="noopener">Post on X</a>
+            <button type="button" class="pill soft" id="shareMore">Copy</button>
           </div>
-          <p class="pnote">Tip: tag a friend and start a friend pot together. It's a lot easier to keep going when someone's counting on you.</p>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="block" id="install" style="padding-top:0">
+<section class="block" style="padding-top:0">
   <div class="wrap">
-    <p class="kicker">Get the app</p>
-    <h2 class="big">Install Habitpot on Android.</h2>
-    <p class="intro">Habitpot isn't on Google Play yet, so it installs straight from this page. It takes about a minute.</p>
-    <div class="install">
-      <div class="card">
-        <ol class="how">
-          <li><div><b>Tap Download for Android</b><span>On your Android phone. The file is about <span id="dlsize">7 MB</span>.</span></div></li>
-          <li><div><b>Open the downloaded file</b><span>If your phone asks, allow your browser to install apps, then tap Install.</span></div></li>
-          <li><div><b>Open Habitpot and pick a username</b><span>A short intro walks you through it. Allow usage access so Habitpot can read your screen time.</span></div></li>
-        </ol>
-        <div class="ctas" style="margin-top:24px"><a class="pill dl" href="https://dcemwoqcvvjgrcxlkfgh.supabase.co/storage/v1/object/public/app/apk/habitpot-10.apk" download><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5"/><path d="M5 19.5h14"/></svg>Download for Android</a></div>
+    <h2 class="big rv">And it's actually fun.</h2>
+    <div class="plus" style="margin-top:26px">
+      <div class="rv"><span class="circ" style="--c:var(--p-mauve)"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path class="fl" d="M6 10.5V8.3A2.3 2.3 0 0 1 8.3 6h7.4A2.3 2.3 0 0 1 18 8.3v2.2"/><path d="M6 10.5V8.3A2.3 2.3 0 0 1 8.3 6h7.4A2.3 2.3 0 0 1 18 8.3v2.2"/><path class="fl" d="M3.5 12.8a1.8 1.8 0 0 1 3.6 0v1.7h9.8v-1.7a1.8 1.8 0 0 1 3.6 0v4.2a1 1 0 0 1-1 1H4.5a1 1 0 0 1-1-1z"/><path d="M3.5 12.8a1.8 1.8 0 0 1 3.6 0v1.7h9.8v-1.7a1.8 1.8 0 0 1 3.6 0v4.2a1 1 0 0 1-1 1H4.5a1 1 0 0 1-1-1z"/><path d="M6 18v2M18 18v2"/></svg></span>A room and pets that grow with you</div>
+      <div class="rv d1"><span class="circ" style="--c:var(--p-peach)"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c1.8.8 3 2.6 3.5 5.2"/></svg></span>Pots with your friends</div>
+      <div class="rv d2"><span class="circ" style="--c:var(--p-cream)"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path class="fl" d="M6.5 17.5a5.5 5.5 0 0 1 11 0z"/><path d="M3.5 17.5h17M6.5 17.5a5.5 5.5 0 0 1 11 0"/><path d="M12 5.5v2.2M5.6 8.6l1.5 1.5M18.4 8.6l-1.5 1.5M3 13.5h1.8M19.2 13.5H21M8.5 20.5h7"/></svg></span>A weekly report every Sunday</div>
+      <div class="rv d2"><span class="circ" style="--c:var(--p-slate)"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><circle class="fl" cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.4"/><path d="M12 5.8a6.2 6.2 0 0 1 6.2 6.2"/></svg></span>Lo-fi music to focus</div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="get" style="padding-top:0">
+  <div class="wrap">
+    <div class="get rv">
+      <div>
+        <h2 class="big">Start today.</h2>
+        <p>Free on Android. iPhone isn't ready yet.</p>
+        <div class="ctas" style="margin-top:22px"><a class="pill big dl" href="https://dcemwoqcvvjgrcxlkfgh.supabase.co/storage/v1/object/public/app/apk/habitpot-11.apk" download><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5"/><path d="M5 19.5h14"/></svg>Download for Android</a></div>
       </div>
-      <div class="side">
-        <div class="card"><h3>Updates are automatic</h3><p>New versions arrive inside the app. When an update needs installing, Habitpot shows an Update button.</p></div>
-        <div class="card"><h3>iPhone</h3><p>Not yet. Habitpot is Android-only while we test it with friends.</p></div>
-      </div>
+      <ol class="ministeps">
+        <li>Tap Download on your phone</li>
+        <li>Open the file and tap Install</li>
+        <li>Pick a username and a challenge</li>
+      </ol>
     </div>
   </div>
 </section>
 
 <section class="block" id="faq" style="padding-top:0">
   <div class="wrap">
-    <p class="kicker">Questions</p>
-    <h2 class="big">Good to know.</h2>
+    <h2 class="big center rv" style="margin-bottom:28px">Questions?</h2>
     <div class="faq">
-      <details><summary>Is it real money?</summary><p>Not yet. While we test Habitpot with friends, wallets hold test money, so nothing real is at stake. Real money will only come once it's properly allowed where you live.</p></details>
-      <details><summary>How does Habitpot know I kept my streak?</summary><p>It reads your screen time straight from Android, your steps from your phone or a trusted watch or fitness app, and your early mornings from scanning a code you set up away from your bed. You never type anything in.</p></details>
-      <details><summary>Can't people just cheat?</summary><p>It's harder than you'd think. Steps typed in by hand don't count, only trusted step apps and watches do, and screen time comes from Android itself. For mornings, the code has to be scanned, so you have to get up and walk to it.</p></details>
-      <details><summary>What happens to my data?</summary><p>Habitpot collects only what it needs to run your challenges and back up your progress. No ads, and your data is never sold. The <a href="privacy.html" style="color:var(--good)">privacy page</a> has the details.</p></details>
+      <details><summary>Is it real money?</summary><p>Not yet. While we test Habitpot with friends, wallets hold test money, so nothing real is at stake. Real money only comes once it's properly allowed where you live.</p></details>
+      <details><summary>How does Habitpot know I kept my streak?</summary><p>It reads screen time straight from Android, steps from your phone or a trusted watch or fitness app, and early mornings from scanning a code you keep away from your bed. You never type anything in.</p></details>
+      <details><summary>Can't people just cheat?</summary><p>It's harder than you'd think. Steps typed in by hand don't count, screen time comes from Android itself, and for mornings you have to get up and walk to your code to scan it.</p></details>
+      <details><summary>What happens to my data?</summary><p>Habitpot collects only what it needs to run your challenges. No ads, and your data is never sold. See the <a href="privacy.html" style="color:var(--good)">privacy page</a>.</p></details>
       <details><summary>Does it cost anything?</summary><p>No. Habitpot is free to download and use.</p></details>
-      <details><summary>Is there an iPhone version?</summary><p>Not yet. Habitpot is Android-only for now.</p></details>
     </div>
   </div>
 </section>
@@ -417,77 +439,122 @@ footer b{color:var(--good)}
 
 <script>
 (function(){
-  var SITE = "https://trueaibuddy.com";
+  var SITE = "https://trueaibuddy.com", reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $ = function(id){ return document.getElementById(id); };
+  var all = function(sel){ return [].slice.call(document.querySelectorAll(sel)); };
   function toast(t){ var el = $("toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(function(){ el.classList.remove("show"); }, 2200); }
-  // Share using the phone's share sheet when there is one, otherwise copy to the clipboard.
+  function bump(el){ el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); }
   function share(text){
+    var full = text + " " + SITE;
     if (navigator.share) { navigator.share({text: text, url: SITE}).catch(function(){}); return; }
-    var all = text + " " + SITE;
-    if (navigator.clipboard) navigator.clipboard.writeText(all).then(function(){ toast("Copied. Paste it anywhere."); }, function(){ prompt("Copy this:", all); });
-    else prompt("Copy this:", all);
+    if (navigator.clipboard) navigator.clipboard.writeText(full).then(function(){ toast("Copied. Paste it anywhere."); }, function(){ prompt("Copy this:", full); });
+    else prompt("Copy this:", full);
   }
 
-  // Point the download buttons at the newest published APK.
+  // Download buttons always point at the newest published APK.
   var BASE = "https://dcemwoqcvvjgrcxlkfgh.supabase.co/storage/v1/object/public/app/";
   fetch(BASE + "version.json?t=" + Date.now()).then(function(r){ return r.json(); }).then(function(v){
     if (!v || !v.apk) return;
-    var url = BASE + v.apk.file, mb = Math.max(1, Math.round(v.apk.size / 1048576));
-    document.querySelectorAll("a.dl").forEach(function(a){ a.href = url; });
-    $("dlmeta").textContent = "Version " + v.apk.name + " · " + mb + " MB · Android 8 or newer · free";
-    $("dlsize").textContent = mb + " MB";
+    all("a.dl").forEach(function(a){ a.href = BASE + v.apk.file; });
+    $("dlmeta").textContent = "Free · version " + v.apk.name + " · " + Math.max(1, Math.round(v.apk.size / 1048576)) + " MB · test money for now";
   }).catch(function(){});
 
-  // Life calculator: phone hours a day as a share of a 16-hour waking day, and over the next 50 years.
-  var pct = 31;
-  function calc(){
-    var h = parseFloat($("hrs").value);
-    pct = Math.round(h / 16 * 100);
-    var yrs = h / 24 * 50;
-    $("hrsOut").textContent = h % 1 ? h.toFixed(1) : h;
-    $("hrsUnit").textContent = h === 1 ? "hour" : "hours";
-    $("pctOut").textContent = pct + "%";
-    $("yrsOut").textContent = (yrs < 10 ? yrs.toFixed(1) : Math.round(yrs)) + " years";
-    $("backOut").textContent = Math.round(365 / 24) + " days";
+  // Rotating line under the headline, one habit at a time.
+  var words = ["Scroll less.", "Walk more.", "Wake up earlier.", "Win the pot."], wi = 0;
+  if (!reduced) setInterval(function(){ wi = (wi + 1) % words.length; var old = $("rot"), n = old.cloneNode(); n.textContent = words[wi]; old.parentNode.replaceChild(n, old); }, 2200);
+
+  // Reveal sections and count up the numbers as they scroll into view.
+  function countUp(el){
+    var to = parseFloat(el.dataset.to), dec = +(el.dataset.dec || 0), t0 = null;
+    if (reduced) { el.textContent = to.toFixed(dec); return; }
+    requestAnimationFrame(function step(t){ t0 = t0 || t; var p = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - p, 3); el.textContent = (to * e).toFixed(dec); if (p < 1) requestAnimationFrame(step); });
   }
-  $("hrs").addEventListener("input", calc); calc();
-  $("shareCalc").addEventListener("click", function(){ share("My phone gets " + pct + "% of my waking day. I'm taking it back. #HoldTheStreak"); });
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (!e.isIntersecting) return; e.target.classList.add("in"); e.target.querySelectorAll(".count").forEach(countUp); io.unobserve(e.target); }); }, {threshold:.2});
+    all(".rv").forEach(function(el){ io.observe(el); });
+  } else all(".rv").forEach(function(el){ el.classList.add("in"); el.querySelectorAll(".count").forEach(countUp); });
+
+  // Habit picker: one slider per habit, turned into something easy to picture.
+  var fmtH = function(h){ return h < 1 ? Math.round(h * 60) + " min" : (h % 1 ? h.toFixed(1) : h) + (h === 1 ? " hour" : " hours"); };
+  var HABITS = {
+    scr: {label:"Cut my phone time by", min:.5, max:4, step:.5, val:1, ends:["30 min", "4 hours"],
+      show:function(v){ return [fmtH(v) + " a day", Math.round(v * 365 / 24), "days back", "every single year", "Challenge: under 1 hour of social media a day"]; }},
+    stp: {label:"Walk this many steps a day", min:2000, max:15000, step:500, val:8000, ends:["2,000", "15,000"],
+      show:function(v){ var km = v * .75 / 1000 * 365; return [v.toLocaleString("en-US") + " steps", Math.round(km / 42.195), "marathons", "walked every year (" + Math.round(km).toLocaleString("en-US") + " km)", "Challenge: 8,000 steps every day"]; }},
+    wak: {label:"Wake up earlier by", min:15, max:120, step:15, val:60, ends:["15 min", "2 hours"],
+      show:function(v){ return [(v < 60 ? v + " min" : fmtH(v / 60)) + " a day", Math.round(v * 365 / 60), "hours", "of your own mornings every year", "Challenge: up and checked in by 7 AM"]; }}
+  };
+  var cur = "scr", hs = $("hs");
+  function drawHabit(){
+    var out = HABITS[cur].show(parseFloat(hs.value));
+    $("hsVal").textContent = out[0]; $("rNum").textContent = out[1].toLocaleString("en-US"); $("rUnit").textContent = out[2]; $("rSub").textContent = out[3]; $("rCh").textContent = out[4];
+  }
+  function setHabit(h){
+    cur = h; var H = HABITS[h];
+    all("#streak [role=tab]").forEach(function(b){ b.setAttribute("aria-selected", b.dataset.h === h ? "true" : "false"); });
+    $("habit").dataset.h = h; $("hsLabel").textContent = H.label; $("hsMin").textContent = H.ends[0]; $("hsMax").textContent = H.ends[1];
+    hs.min = H.min; hs.max = H.max; hs.step = H.step; hs.value = H.val; drawHabit(); bump($("rNum"));
+  }
+  all("#streak [role=tab]").forEach(function(b){ b.addEventListener("click", function(){ setHabit(b.dataset.h); }); });
+  hs.addEventListener("input", drawHabit);
+  setHabit("scr");
+
+  // The pot: six friends with the same stake. Tap one to make them quit and see what you win.
+  var FRIENDS = [["You", "#4F8F61", true], ["Maya", "#D9805A"], ["Arjun", "#6283B8"], ["Sam", "#B86E5E"], ["Lena", "#8C76B5"], ["Kofi", "#6E946F"]];
+  var stake = 10, quitters = {}, ring = $("ring");
+  var money = function(x){ return "$" + (x % 1 ? x.toFixed(2) : x); };
+  FRIENDS.forEach(function(f, i){
+    var a = -Math.PI / 2 + i * Math.PI * 2 / FRIENDS.length, b = document.createElement("button");
+    b.type = "button"; b.className = "who" + (f[2] ? " me" : ""); b.style.background = f[1]; b.style.color = "#fff";
+    b.style.left = (50 + Math.cos(a) * 39) + "%"; b.style.top = (50 + Math.sin(a) * 39) + "%";
+    b.innerHTML = f[0][0] + "<small>" + f[0] + "</small>";
+    b.setAttribute("aria-label", f[2] ? "You, holding the streak" : f[0] + ": tap to make them quit");
+    if (!f[2]) b.addEventListener("click", function(){ quitters[i] = !quitters[i]; b.classList.toggle("out", quitters[i]); b.setAttribute("aria-pressed", quitters[i] ? "true" : "false"); drawPot(); });
+    ring.appendChild(b);
+  });
+  all("#stakes button").forEach(function(b){ b.addEventListener("click", function(){ stake = +b.dataset.s; all("#stakes button").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); drawPot(); }); });
+  function drawPot(){
+    var n = FRIENDS.length, quit = Object.keys(quitters).filter(function(k){ return quitters[k]; }).length, left = n - quit, total = stake * n, win = total / left;
+    $("pTotal").textContent = money(total); $("potBig").textContent = money(total); $("pLeft").textContent = left + " of " + n;
+    $("pWin").textContent = money(win); bump($("pWin"));
+    $("pHint").textContent = quit === 0 ? "Everyone made it, so everyone gets their stake back. Tap someone to see what happens when they quit."
+      : left === 1 ? "Everyone else gave up. You held the streak and take the whole pot."
+      : "You put in " + money(stake) + " and walk away with " + money(win) + ". That's +" + money(win - stake) + " for keeping your streak.";
+  }
+  drawPot();
 
   // Pledge card: pick goals and a length, then share it.
   var store = { get: function(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function(k, v){ try { localStorage.setItem(k, v); } catch (e) {} } };
-  function chips(id, multi){
-    var box = $(id);
-    box.addEventListener("click", function(e){
-      var b = e.target.closest(".chip"); if (!b) return;
-      if (multi){ var on = b.getAttribute("aria-pressed") === "true"; if (on && box.querySelectorAll('[aria-pressed="true"]').length === 1) return; b.setAttribute("aria-pressed", on ? "false" : "true"); }
-      else box.querySelectorAll(".chip").forEach(function(c){ c.setAttribute("aria-pressed", c === b ? "true" : "false"); });
-      pledge();
-    });
-  }
   function list(a){ return a.length < 2 ? a[0] : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
   var ptext = "";
   function pledge(){
-    var goals = [].map.call(document.querySelectorAll('#goals [aria-pressed="true"]'), function(c){ return c.dataset.g; });
-    var d = document.querySelector('#days [aria-pressed="true"]').dataset.d;
+    var goals = all('#goals [aria-pressed="true"]').map(function(c){ return c.dataset.g; }), d = document.querySelector('#days [aria-pressed="true"]').dataset.d;
     ptext = "I'll " + list(goals) + " for " + d + " days.";
     $("ptext").textContent = ptext;
-    var msg = "My pledge: " + ptext + " Who's in? Bet on yourself with Habitpot. #HoldTheStreak";
+    var msg = "My pledge: " + ptext + " Who's in? #HoldTheStreak";
     $("shareWa").href = "https://wa.me/?text=" + encodeURIComponent(msg + " " + SITE);
     $("shareX").href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(msg) + "&url=" + encodeURIComponent(SITE);
     store.set("hp-pledge", JSON.stringify({goals: goals, days: d}));
   }
-  // Bring back a pledge made on an earlier visit.
+  function chips(id, multi){
+    $(id).addEventListener("click", function(e){
+      var b = e.target.closest(".chip"); if (!b) return;
+      if (multi){ var on = b.getAttribute("aria-pressed") === "true"; if (on && all("#" + id + ' [aria-pressed="true"]').length === 1) return; b.setAttribute("aria-pressed", on ? "false" : "true"); }
+      else all("#" + id + " .chip").forEach(function(c){ c.setAttribute("aria-pressed", c === b ? "true" : "false"); });
+      pledge(); bump($("ptext"));
+    });
+  }
   try {
     var saved = JSON.parse(store.get("hp-pledge") || "null");
     if (saved && saved.goals && saved.goals.length){
-      document.querySelectorAll("#goals .chip").forEach(function(c){ c.setAttribute("aria-pressed", saved.goals.indexOf(c.dataset.g) >= 0 ? "true" : "false"); });
-      document.querySelectorAll("#days .chip").forEach(function(c){ c.setAttribute("aria-pressed", c.dataset.d === saved.days ? "true" : "false"); });
+      all("#goals .chip").forEach(function(c){ c.setAttribute("aria-pressed", saved.goals.indexOf(c.dataset.g) >= 0 ? "true" : "false"); });
+      all("#days .chip").forEach(function(c){ c.setAttribute("aria-pressed", c.dataset.d === saved.days ? "true" : "false"); });
       if (!document.querySelector('#goals [aria-pressed="true"]')) document.querySelector("#goals .chip").setAttribute("aria-pressed", "true");
       if (!document.querySelector('#days [aria-pressed="true"]')) document.querySelector('#days [data-d="21"]').setAttribute("aria-pressed", "true");
     }
   } catch (e) {}
   chips("goals", true); chips("days", false); pledge();
-  $("shareMore").addEventListener("click", function(){ share("My pledge: " + ptext + " Who's in? Bet on yourself with Habitpot. #HoldTheStreak"); });
+  $("shareMore").addEventListener("click", function(){ share("My pledge: " + ptext + " Who's in? #HoldTheStreak"); });
 })();
 </script>
 <script type="module" src="bird.js"></script>
