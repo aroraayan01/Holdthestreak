@@ -237,6 +237,11 @@ footer b{color:var(--good)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 @keyframes bob{50%{transform:translateY(-8px)}}
+/* smooth scrolling (Lenis) */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto !important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-stopped{overflow:clip}
 #birdfx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50;opacity:0;transition:opacity .25s}
 #birdfx.on{opacity:1}
 @media (prefers-reduced-motion: reduce){ .hero .room,.room *,.tag i,.rot span{animation:none !important} .rv{opacity:1;transform:none;transition:none} }
@@ -555,6 +560,17 @@ footer b{color:var(--good)}
   } catch (e) {}
   chips("goals", true); chips("days", false); pledge();
   $("shareMore").addEventListener("click", function(){ share("My pledge: " + ptext + " Who's in? #HoldTheStreak"); });
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script>
+// Smooth, eased scrolling for mouse wheels and trackpads; in-page links glide to their section.
+// Phones keep their own touch scrolling, and it's off for people who prefer reduced motion.
+(function(){
+  if (!window.Lenis || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var lenis = new Lenis({duration:1.15, easing:function(t){ return Math.min(1, 1.001 - Math.pow(2, -10 * t)); }, smoothWheel:true, anchors:{offset:-12}});
+  window.lenis = lenis;
+  requestAnimationFrame(function raf(t){ lenis.raf(t); requestAnimationFrame(raf); });
 })();
 </script>
 <script type="module" src="bird.js"></script>
