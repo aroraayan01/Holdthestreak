@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Join me on Habitpot</title>
+<meta name="description" content="A friend invited you to Habitpot: bet a little on your habits and keep each other honest.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Join me on Habitpot">
+<meta property="og:description" content="Bet a little on less scrolling, more steps or earlier mornings. Tap to add me as a friend.">
+<meta property="og:image" content="https://trueaibuddy.com/og.jpg">
+<meta name="theme-color" content="#F6F3EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#F6F3EE;--card:#FFFFFF;--card2:#EFEBE4;--ink:#1F1D1B;--muted:#7A756E;--btn:#1F1D1B;--on-btn:#FFFFFF}
+@media (prefers-color-scheme: dark){:root{--bg:#121212;--card:#1C1C1C;--card2:#262626;--ink:#F2EFEA;--muted:#9C978F;--btn:#F2EFEA;--on-btn:#121212}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:"Outfit",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:grid;place-items:center;padding:24px 16px}
+.card{width:100%;max-width:420px;background:var(--card);border-radius:28px;padding:28px 22px;display:flex;flex-direction:column;gap:16px;text-align:center}
+.logo{width:72px;height:72px;margin:0 auto;border-radius:22px;background:#BFCDB2;display:grid;place-items:center}
+.logo svg{width:40px;height:40px;fill:none;stroke:#2B2825;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+h1{margin:0;font-size:28px;line-height:1.15;font-weight:700}
+p{margin:0;color:var(--muted);font-size:17px;line-height:1.45}
+.btn{display:block;width:100%;border-radius:999px;padding:16px 18px;font-size:18px;font-weight:600;text-decoration:none;text-align:center}
+.primary{background:var(--btn);color:var(--on-btn)}
+.soft{background:var(--card2);color:var(--ink)}
+ol{margin:4px 0 0;padding-left:22px;text-align:left;color:var(--muted);font-size:15px;line-height:1.5}
+small{color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4.5a3 3 0 0 0 3 4M17 6h2.5a3 3 0 0 1-3 4M12 14v3M8.5 20h7"/></svg></div>
+  <h1 id="title">You're invited to Habitpot</h1>
+  <p>Bet a little on your habits (less scrolling, more steps, earlier mornings) and keep each other honest. Tap below and you're friends.</p>
+  <a class="btn primary" id="open" href="#">Open in Habitpot</a>
+  <a class="btn soft" id="dl" href="https://trueaibuddy.com/">Get Habitpot for Android</a>
+  <ol>
+    <li>Don't have it yet? Download it and sign up.</li>
+    <li>Come back to this message and tap the link again. You'll be friends straight away.</li>
+  </ol>
+  <small id="meta">Android 8 or newer · free</small>
+</main>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search), code = (q.get("c") || "").replace(/[^A-Za-z0-9]/g, "").slice(0, 16), name = (q.get("u") || "").slice(0, 24);
+  if (name) document.getElementById("title").textContent = name + " invited you to Habitpot";
+  var BASE = "https://dcemwoqcvvjgrcxlkfgh.supabase.co/storage/v1/object/public/app/";
+  var dl = document.getElementById("dl"), open = document.getElementById("open"), android = /Android/i.test(navigator.userAgent);
+  // Opens the app if it's installed; otherwise Android goes to the download instead.
+  function openLink(fallback){ return "intent://invite?c=" + code + "#Intent;scheme=habitpot;package=app.habitpot;S.browser_fallback_url=" + encodeURIComponent(fallback) + ";end"; }
+  open.href = android ? openLink(dl.href) : "habitpot://invite?c=" + code;
+  fetch(BASE + "version.json?t=" + Date.now()).then(function(r){ return r.json(); }).then(function(v){
+    if (!v || !v.apk) return;
+    dl.href = BASE + v.apk.file; dl.setAttribute("download", "");
+    document.getElementById("meta").textContent = "Version " + v.apk.name + " · " + Math.max(1, Math.round(v.apk.size / 1048576)) + " MB · Android 8 or newer · free";
+    if (android) open.href = openLink(dl.href);
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {"namespace": "android_app", "package_name": "app.habitpot", "sha256_cert_fingerprints": ["28:FB:30:FE:61:12:A2:C9:6D:9D:64:B0:8F:50:E7:6D:B4:0A:7D:77:FD:C9:0A:3B:12:7C:48:9D:AF:FE:A2:52"]}
+}]
